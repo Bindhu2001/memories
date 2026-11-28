@@ -4,7 +4,7 @@ window.MEMORY_CONFIG = {
   scriptUrl: 'https://script.google.com/macros/s/AKfycbzUrljkwnBTbfT36Ni4VhIHVtOgjexbxWp9uC7nbjXkOemQ_3VJn-vF2evj5VpifMsP/exec',
 
   // The day it all began (YYYY-MM-DD) — drives the live "together for" counter.
-  since: '2022-11-28',
+  since: '2022-12-31',
 
   // Shown on the gift box before it is opened.
   giftTo: 'For you, my love',

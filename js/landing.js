@@ -79,7 +79,7 @@
   }
 
   // ---------- Live counter ----------
-  const since = new Date((C.since || '2022-11-28') + 'T00:00:00');
+  const since = new Date((C.since || '2022-12-31') + 'T00:00:00');
   const pad = (n) => String(n).padStart(2, '0');
   function addYears(d, n) { const x = new Date(d); x.setFullYear(x.getFullYear() + n); return x; }
   function tick() {
