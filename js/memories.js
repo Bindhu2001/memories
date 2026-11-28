@@ -34,7 +34,9 @@
   async function loadAlbums() {
     const status = $('status'), box = $('albums');
     if (!URL_) { status.textContent = 'Drive is not connected yet — set scriptUrl in js/config.js.'; return; }
-    status.textContent = 'Loading albums…';
+    status.textContent = '';
+    box.innerHTML = '<div class="albums" style="margin-top:30px">' +
+      '<div class="album-card skeleton"><div class="cover"></div><div class="bar"></div><div class="bar s"></div></div>'.repeat(3) + '</div>';
     try {
       const { albums } = await apiGet({ action: 'albums' });
       status.textContent = '';
@@ -55,6 +57,7 @@
         box.append(h, grid);
       });
     } catch (e) {
+      box.innerHTML = '';
       status.textContent = 'Could not load albums: ' + e.message;
     }
   }

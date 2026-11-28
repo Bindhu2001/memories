@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#2a0f24">
+  <meta name="theme-color" content="#1b0816">
   <title>Our 4 Year Love Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="landing">
+<body class="landing is-locked">
   <!-- Layered pink heart, reused everywhere on this page -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -20,6 +22,18 @@
       </symbol>
     </defs>
   </svg>
+
+  <!-- ===== Gift intro ===== -->
+  <div class="intro" id="intro">
+    <div class="stars" aria-hidden="true"></div>
+    <button class="gift" id="giftBtn" aria-label="Open your gift">
+      <span class="gift-glow"></span>
+      <span class="gift-lid"><span class="bow"><i></i><i></i></span></span>
+      <span class="gift-box"></span>
+    </button>
+    <p class="intro-to" id="giftTo">For you, my love</p>
+    <p class="intro-hint">tap the gift to open</p>
+  </div>
 
   <!-- Photo collage background -->
   <div class="collage" aria-hidden="true">
@@ -38,24 +52,100 @@
   </div>
   <div class="shade"></div>
   <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="fx" id="fx" aria-hidden="true"></div>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">Happy Anniversary</p>
-      <h1>Our 4 Year<br>Love Anniversary</h1>
-      <div class="divider"><svg class="ico" style="width:22px;height:22px"><use href="#pheart"/></svg></div>
-      <p class="verse">
-        Two imperfect hearts that fit perfectly together.<br>
-        Every flaw, every laugh, every little moment,<br>
-        every time we <span class="nb">choose us. <svg class="ico"><use href="#pheart"/></svg></span><br>
-        <strong class="wish">You are always my <span class="nb">11:11 wish. <svg class="ico"><use href="#pheart"/></svg></span></strong>
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="memories.html">Our Memories <svg class="ico"><use href="#pheart"/></svg></a>
+  <button class="music" id="musicBtn" hidden aria-label="Play our song">
+    <span class="eq"><i></i><i></i><i></i></span>
+  </button>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow">Happy Anniversary</p>
+        <h1>Our 4 Year<br>Love Anniversary</h1>
+        <div class="divider"><svg class="ico beat" style="width:24px;height:24px"><use href="#pheart"/></svg></div>
+        <p class="verse" id="verse">
+          <span class="line">Two imperfect hearts that fit perfectly together.</span>
+          <span class="line">Every flaw, every laugh, every little moment,</span>
+          <span class="line">every time we <span class="nb">choose us. <svg class="ico"><use href="#pheart"/></svg></span></span>
+          <strong class="line wish">You are always my <span class="nb">11:11 wish. <svg class="ico"><use href="#pheart"/></svg></span></strong>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="memories.html">Our Memories <svg class="ico"><use href="#pheart"/></svg></a>
+          <a class="btn btn-ghost" href="#together">Scroll for more</a>
+        </div>
       </div>
-    </div>
-  </section>
+      <a class="scroll-cue" href="#together" aria-label="Scroll down"><span></span></a>
+    </section>
 
+    <!-- ===== Live counter ===== -->
+    <section class="block" id="together">
+      <p class="kicker reveal">Since the day it all began</p>
+      <h2 class="script reveal">We've been together for</h2>
+      <div class="counter reveal" id="counter">
+        <div class="unit"><b id="cYears">0</b><span>years</span></div>
+        <div class="unit"><b id="cDays">0</b><span>days</span></div>
+        <div class="unit"><b id="cHours">0</b><span>hours</span></div>
+        <div class="unit"><b id="cMins">0</b><span>minutes</span></div>
+        <div class="unit"><b id="cSecs">0</b><span>seconds</span></div>
+      </div>
+      <p class="counter-sub reveal" id="counterSub"></p>
+    </section>
+
+    <!-- ===== Polaroid wall ===== -->
+    <section class="block" id="moments">
+      <p class="kicker reveal">Our little moments</p>
+      <h2 class="script reveal">Snapshots of us</h2>
+      <div class="polaroids" id="polaroids"></div>
+    </section>
+
+    <!-- ===== Reasons ===== -->
+    <section class="block" id="reasons">
+      <p class="kicker reveal">Tap a card</p>
+      <h2 class="script reveal">Reasons I love you</h2>
+      <div class="reasons" id="reasonsGrid"></div>
+    </section>
+
+    <!-- ===== Letter ===== -->
+    <section class="block" id="letter">
+      <p class="kicker reveal">Something I wrote for you</p>
+      <h2 class="script reveal">A letter, just for you</h2>
+      <div class="envelope-wrap reveal">
+        <button class="envelope" id="envelope" aria-label="Open the letter">
+          <span class="env-back"></span>
+          <span class="paper"><i></i><i></i><i></i></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="seal"><svg><use href="#pheart"/></svg></span>
+        </button>
+        <p class="intro-hint" id="envHint">tap the envelope</p>
+        <article class="letter-card" id="letterBody"></article>
+      </div>
+    </section>
+
+    <!-- ===== Finale ===== -->
+    <section class="block finale" id="wish">
+      <h2 class="script big reveal">Happy Anniversary</h2>
+      <p class="verse reveal">Here's to every year behind us, and every year still waiting for us.</p>
+      <div class="hero-actions reveal">
+        <button class="btn btn-primary" id="wishBtn">Make an 11:11 wish <svg class="ico"><use href="#pheart"/></svg></button>
+        <a class="btn btn-ghost" href="memories.html">Open our memories</a>
+      </div>
+      <p class="made">made with all my love</p>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure class="lb-frame"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="js/config.js"></script>
   <script src="js/hearts.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>
