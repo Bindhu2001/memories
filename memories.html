@@ -13,7 +13,10 @@
   <div class="shade soft"></div>
 
   <div class="topbar">
-    <a href="index.html">← Back to us</a>
+    <a class="back" href="index.html" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </a>
   </div>
 
   <!-- ===== Albums list (grouped by month) ===== -->
@@ -32,7 +35,12 @@
 
   <!-- ===== Single album ===== -->
   <section id="albumView" hidden>
-    <div class="album-nav"><a href="#" id="backLink">← All albums</a></div>
+    <div class="album-nav">
+      <a class="back" href="#" id="backLink">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>All albums</span>
+      </a>
+    </div>
     <header class="page-head">
       <h1 id="albumTitle"></h1>
       <p id="albumMeta"></p>

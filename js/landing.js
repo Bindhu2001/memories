@@ -172,25 +172,6 @@
     rg.appendChild(card);
   });
 
-  // ---------- Letter ----------
-  const L = C.letter || {};
-  const body = $('letterBody');
-  const g = document.createElement('p'); g.className = 'greet'; g.textContent = L.greeting || 'My love,';
-  body.appendChild(g);
-  (L.paragraphs || []).forEach((t) => { const p = document.createElement('p'); p.textContent = t; body.appendChild(p); });
-  const s = document.createElement('p'); s.className = 'sign'; s.textContent = L.signoff || 'Forever yours';
-  body.appendChild(s);
-
-  const env = $('envelope');
-  env.addEventListener('click', () => {
-    if (env.classList.contains('open')) return;
-    env.classList.add('open');
-    $('envHint').textContent = '';
-    const [x, y] = centerOf(env);
-    setTimeout(() => burst(x, y - 60, 26, 200), 500);
-    setTimeout(() => env.parentElement.classList.add('read'), 1400);
-  });
-
   // ---------- 11:11 wish ----------
   $('wishBtn').addEventListener('click', (e) => {
     const btn = e.currentTarget;

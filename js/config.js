@@ -21,15 +21,4 @@ window.MEMORY_CONFIG = {
     { front: 'Us', back: 'Two imperfect hearts that fit perfectly together.' },
     { front: '11:11', back: 'Because every wish I make is still you.' },
   ],
-
-  // The letter inside the envelope. Each string is a paragraph.
-  letter: {
-    greeting: 'My dearest love,',
-    paragraphs: [
-      'Four years ago, I did not know that one person could become my favourite place, my calm, and my home.',
-      'Through every flaw, every laugh and every little moment, we kept choosing us — and I would choose you again, every single day.',
-      'Thank you for every memory on this page, and for all the ones we have not made yet.',
-    ],
-    signoff: 'Forever yours',
-  },
 };
