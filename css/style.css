@@ -328,9 +328,9 @@ main { position: relative; z-index: 3; }
 
 /* reasons flip cards */
 .reasons { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.reason { position: relative; height: 210px; border: 0; background: none; cursor: pointer; }
+.reason { position: relative; display: grid; height: 210px; padding: 0; border: 0; background: none; cursor: pointer; }
 .reason .face {
-  position: absolute; inset: 0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column;
+  grid-area: 1 / 1; position: relative; width: 100%; height: 100%; min-height: 0; border-radius: 22px; padding: 22px; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   transition: transform .8s cubic-bezier(.3, 1.3, .5, 1);
 }
