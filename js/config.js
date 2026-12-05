@@ -12,13 +12,9 @@ window.MEMORY_CONFIG = {
   // Optional: put an mp3 in /audio and set e.g. 'audio/our-song.mp3' to get a music toggle.
   music: '',
 
-  // Flip cards in "Reasons I love you". Front = short title, back = the reason.
-  reasons: [
-    { front: 'Your smile', back: 'It still makes my whole day feel lighter, every single time.' },
-    { front: 'Your heart', back: 'You care so deeply — about me, about everyone you love.' },
-    { front: 'Our laughs', back: 'The silly jokes nobody else would ever understand.' },
-    { front: 'Your patience', back: 'You love me even on the days I am hard to love.' },
-    { front: 'Us', back: 'Two imperfect hearts that fit perfectly together.' },
-    { front: '11:11', back: 'Because every wish I make is still you.' },
-  ],
+  // Hidden under the gold scratch-off card.
+  scratch: {
+    title: 'You just won…',
+    message: 'One forever with me. No returns, no refunds, valid every single day.',
+  },
 };

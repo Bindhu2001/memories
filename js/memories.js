@@ -3,10 +3,10 @@
   const $ = (id) => document.getElementById(id);
   const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
 
-  const fmtDate = (d) => {
+  const fmtDate = (d, short) => {
     if (!d) return '';
     const dt = new Date(d.length === 10 ? d + 'T00:00:00' : d);
-    return isNaN(dt) ? '' : dt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return isNaN(dt) ? '' : dt.toLocaleDateString('en-US', { year: 'numeric', month: short ? 'short' : 'long', day: 'numeric' });
   };
   const monthKey = (d) => (d || '').slice(0, 7) || 'undated';
   const monthLabel = (k) => {
@@ -77,7 +77,7 @@
     info.className = 'info';
     const t = document.createElement('div'); t.className = 'title'; t.textContent = a.name;
     const m = document.createElement('div'); m.className = 'sub';
-    m.textContent = `${fmtDate(a.date)} · ${a.count} ${a.count === 1 ? 'item' : 'items'}`;
+    m.textContent = `${fmtDate(a.date, window.innerWidth <= 600)} · ${a.count} ${a.count === 1 ? 'item' : 'items'}`;
     info.append(t, m);
     if (a.note) { const n = document.createElement('div'); n.className = 'note'; n.textContent = a.note; info.appendChild(n); }
     card.append(cover, info);
@@ -141,6 +141,14 @@
   $('prevBtn').onclick = () => showItem(idx - 1);
   $('nextBtn').onclick = () => showItem(idx + 1);
   $('closeViewer').onclick = closeViewer;
+  let sx = null;
+  $('viewer').addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  $('viewer').addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) showItem(idx + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
   $('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) closeViewer(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach((m) => m.classList.remove('open'));

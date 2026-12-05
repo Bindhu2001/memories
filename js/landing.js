@@ -32,7 +32,7 @@
 
   // Little hearts wherever she taps (but not on controls)
   document.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a, .lightbox, .intro, .reason, .polaroid')) return;
+    if (e.target.closest('button, a, .lightbox, .intro, .polaroid, .scratch')) return;
     burst(e.clientX, e.clientY, 6, 50);
   });
 
@@ -155,22 +155,63 @@
     sx = null;
   });
 
-  // ---------- Reasons ----------
-  const rg = $('reasonsGrid');
-  (C.reasons || []).forEach((r, i) => {
-    const card = document.createElement('button');
-    card.className = 'reason reveal';
-    card.style.setProperty('--delay', (i % 3) * 120 + 'ms');
-    card.innerHTML = `<span class="face front"><span class="num">${pad(i + 1)}</span><span class="t"></span><svg class="ico"><use href="#pheart"/></svg></span>` +
-      `<span class="face back"><span class="t"></span></span>`;
-    card.querySelector('.front .t').textContent = r.front;
-    card.querySelector('.back .t').textContent = r.back;
-    card.onclick = () => {
-      card.classList.toggle('flipped');
-      if (card.classList.contains('flipped')) { const [x, y] = centerOf(card); burst(x, y, 10, 90); }
-    };
-    rg.appendChild(card);
-  });
+  // ---------- Scratch card ----------
+  (function () {
+    const wrap = $('scratch'), cv = $('scratchCanvas');
+    if (!wrap || !cv) return;
+    const S = C.scratch || {};
+    $('scratchTitle').textContent = S.title || 'You just won…';
+    $('scratchMsg').textContent = S.message || 'One forever with me.';
+    const ctx = cv.getContext('2d');
+    let done = false, drawing = false, last = null, moves = 0;
+
+    function paint() {
+      const r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+      g.addColorStop(0, '#f7d9b0'); g.addColorStop(.5, '#d9a66f'); g.addColorStop(1, '#f3c9a0');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+      for (let i = 0; i < 260; i++) { // sparkle grain
+        ctx.fillStyle = `rgba(255,255,255,${Math.random() * .35})`;
+        ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5);
+      }
+      ctx.fillStyle = 'rgba(90,40,30,.75)';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '600 13px Poppins, sans-serif';
+      ctx.fillText('S C R A T C H   M E', r.width / 2, r.height / 2 - 14);
+      ctx.font = '28px "Great Vibes", cursive';
+      ctx.fillText('a little love ticket', r.width / 2, r.height / 2 + 16);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 42;
+    }
+    function pos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    function scratchTo(p) {
+      ctx.beginPath(); ctx.moveTo(...(last || p)); ctx.lineTo(...p); ctx.stroke();
+      last = p;
+      if (++moves % 12 === 0) check();
+    }
+    function check() {
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let clear = 0, n = 0;
+      for (let i = 3; i < d.length; i += 64) { n++; if (d[i] === 0) clear++; }
+      if (clear / n > 0.5) finish();
+    }
+    function finish() {
+      if (done) return;
+      done = true; wrap.classList.add('won');
+      $('scratchHint').textContent = 'keep this ticket forever';
+      const [x, y] = centerOf(wrap); burst(x, y, 40, 260);
+    }
+    cv.addEventListener('pointerdown', (e) => { if (done) return; drawing = true; last = null; try { cv.setPointerCapture(e.pointerId); } catch (err) {} scratchTo(pos(e)); });
+    cv.addEventListener('pointermove', (e) => { if (drawing && !done) scratchTo(pos(e)); });
+    ['pointerup', 'pointercancel'].forEach((t) => cv.addEventListener(t, () => { drawing = false; if (!done) check(); }));
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(paint);
+    paint();
+    let rw = wrap.clientWidth;
+    window.addEventListener('resize', () => { if (!done && wrap.clientWidth !== rw) { rw = wrap.clientWidth; paint(); } });
+  })();
 
   // ---------- 11:11 wish ----------
   $('wishBtn').addEventListener('click', (e) => {

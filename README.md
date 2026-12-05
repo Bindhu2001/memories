@@ -3,7 +3,7 @@
 A romantic landing page plus a shared photo gallery. Photos, dates and notes are stored in a Google Drive folder.
 
 ## Pages
-- `index.html` – the anniversary gift: tap-to-open gift box, hero, live "together for" counter, polaroid wall, "reasons I love you" flip cards, a letter in an envelope and an 11:11 wish finale
+- `index.html` – the anniversary gift: tap-to-open gift box, hero, live "together for" counter, polaroid wall, a scratch-off love ticket, a letter in an envelope and an 11:11 wish finale
 
 
 - `memories.html` – gallery; **Add a Memory** uploads a photo + date + note to Drive

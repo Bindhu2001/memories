@@ -76,7 +76,6 @@
           <a class="btn btn-ghost" href="#together">Scroll for more</a>
         </div>
       </div>
-      <a class="scroll-cue" href="#together" aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- ===== Live counter ===== -->
@@ -100,11 +99,19 @@
       <div class="polaroids" id="polaroids"></div>
     </section>
 
-    <!-- ===== Reasons ===== -->
-    <section class="block" id="reasons">
-      <p class="kicker reveal">Tap a card</p>
-      <h2 class="script reveal">Reasons I love you</h2>
-      <div class="reasons" id="reasonsGrid"></div>
+    <!-- ===== Scratch card ===== -->
+    <section class="block" id="surprise">
+      <p class="kicker reveal">One more little surprise</p>
+      <h2 class="script reveal">Scratch to reveal</h2>
+      <div class="scratch reveal" id="scratch">
+        <div class="scratch-prize">
+          <svg class="ico beat"><use href="#pheart"/></svg>
+          <p class="scratch-title" id="scratchTitle"></p>
+          <p class="scratch-msg" id="scratchMsg"></p>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch with your finger to reveal a message"></canvas>
+      </div>
+      <p class="scratch-hint reveal" id="scratchHint">rub the gold to see what is hiding</p>
     </section>
 
     <!-- ===== Finale ===== -->
@@ -122,9 +129,9 @@
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
-    <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <figure class="lb-frame"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-    <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+    <button class="lb-nav next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
   <script src="js/config.js"></script>
