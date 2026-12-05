@@ -11,10 +11,4 @@ window.MEMORY_CONFIG = {
 
   // Optional: put an mp3 in /audio and set e.g. 'audio/our-song.mp3' to get a music toggle.
   music: '',
-
-  // Hidden under the gold scratch-off card.
-  scratch: {
-    title: 'You just won…',
-    message: 'One forever with me. No returns, no refunds, valid every single day.',
-  },
 };
