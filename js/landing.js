@@ -32,7 +32,7 @@
 
   // Little hearts wherever she taps (but not on controls)
   document.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a, .lightbox, .intro, .polaroid')) return;
+    if (e.target.closest('button, a, .lightbox, .intro, .polaroid, .yr-panel')) return;
     burst(e.clientX, e.clientY, 6, 50);
   });
 
@@ -121,17 +121,18 @@
     b.innerHTML = `<span class="tape"></span><img loading="lazy" alt="" src="${p.src}"><span class="cap"></span>`;
     b.querySelector('.cap').textContent = p.caption || '';
     if (!p.caption) b.querySelector('.cap').innerHTML = '<svg class="ico"><use href="#pheart"/></svg>';
-    b.onclick = () => openLb(i);
+    b.onclick = () => openLb(i, photos);
     wall.appendChild(b);
   });
 
   // Lightbox
   const lb = $('lightbox');
-  let lbi = 0;
-  function openLb(i) {
-    lbi = (i + photos.length) % photos.length;
-    $('lbImg').src = photos[lbi].src;
-    $('lbCap').textContent = photos[lbi].caption || `${lbi + 1} / ${photos.length}`;
+  let lbi = 0, lbList = photos;
+  function openLb(i, list) {
+    if (list) lbList = list;
+    lbi = (i + lbList.length) % lbList.length;
+    $('lbImg').src = lbList[lbi].src;
+    $('lbCap').textContent = lbList[lbi].caption || `${lbi + 1} / ${lbList.length}`;
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
   }
@@ -154,6 +155,86 @@
     if (Math.abs(dx) > 50) openLb(lbi + (dx < 0 ? 1 : -1));
     sx = null;
   });
+
+  // ---------- Our 4 years (milestone timeline) ----------
+  (function () {
+    const list = C.milestones || [];
+    if (!$('story') || !list.length) { if ($('story')) $('story').hidden = true; return; }
+    const since = new Date(C.since + 'T00:00:00');
+    const day = (s) => new Date(s + 'T00:00:00');
+    const addY = (d, y) => { const x = new Date(d); x.setFullYear(x.getFullYear() + y); return x; };
+    const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const yearOf = (d) => { let y = 0; while (addY(since, y + 1) <= d) y++; return y; }; // 0 = Year 1
+    const ms = list.filter((m) => m.date).map((m) => ({ ...m, d: day(m.date) })).sort((a, b) => a.d - b.d);
+    const count = Math.max(yearOf(new Date()) + 1, ...ms.map((m) => yearOf(m.d) + 1));
+    const groups = Array.from({ length: count }, () => []);
+    ms.forEach((m) => groups[yearOf(m.d)].push(m));
+    const src = (p) => (p.includes('/') ? p : 'images/milestones/' + p);
+
+    const tabs = groups.map((g, i) => {
+      const t = document.createElement('button');
+      t.setAttribute('role', 'tab');
+      t.textContent = 'Year ' + (i + 1);
+      t.addEventListener('click', () => show(i));
+      $('yrTabs').appendChild(t);
+      return t;
+    });
+
+    let cur = -1;
+    function show(i) {
+      i = Math.max(0, Math.min(count - 1, i));
+      if (i === cur) return;
+      const dir = i > cur ? 1 : -1;
+      cur = i;
+      tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+      $('yrPrev').disabled = i === 0;
+      $('yrNext').disabled = i === count - 1;
+      $('yrTitle').textContent = 'Year ' + (i + 1);
+      const end = new Date(addY(since, i + 1) - 864e5);
+      $('yrRange').textContent = fmt(addY(since, i)) + ' – ' + (end > new Date() ? 'today' : fmt(end));
+      const ol = $('msList');
+      ol.replaceChildren();
+      const shots = groups[i].filter((m) => m.photo).map((m) => ({ src: src(m.photo), caption: m.title + ' · ' + fmt(m.d) }));
+      groups[i].forEach((m) => {
+        const li = document.createElement('li');
+        li.className = 'ms';
+        const ph = document.createElement(m.photo ? 'button' : 'span');
+        ph.className = 'ms-photo' + (m.photo ? '' : ' no-photo');
+        if (m.photo) {
+          ph.setAttribute('aria-label', 'Open photo: ' + m.title);
+          ph.innerHTML = '<img loading="lazy" alt="">';
+          ph.querySelector('img').src = src(m.photo);
+          const k = shots.findIndex((s) => s.src === src(m.photo));
+          ph.addEventListener('click', () => openLb(k, shots));
+        } else ph.innerHTML = '<svg class="ico"><use href="#pheart"/></svg>';
+        const body = document.createElement('div');
+        body.className = 'ms-body';
+        body.innerHTML = '<time></time><h4></h4><p></p>';
+        body.querySelector('time').textContent = fmt(m.d);
+        body.querySelector('h4').textContent = m.title || '';
+        body.querySelector('p').textContent = m.note || '';
+        li.append(ph, body);
+        ol.appendChild(li);
+      });
+      if (!groups[i].length) ol.innerHTML = '<li class="ms-empty">No milestones here yet.</li>';
+      const p = $('yrPanel');
+      p.classList.remove('slide-l', 'slide-r');
+      void p.offsetWidth;
+      p.classList.add(dir > 0 ? 'slide-l' : 'slide-r');
+    }
+    $('yrPrev').addEventListener('click', () => show(cur - 1));
+    $('yrNext').addEventListener('click', () => show(cur + 1));
+    // swipe left/right on the panel to change year
+    let sx = null, sy = 0;
+    $('yrPanel').addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    $('yrPanel').addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    show(0);
+  })();
 
   // ---------- 11:11 wish ----------
   $('wishBtn').addEventListener('click', (e) => {

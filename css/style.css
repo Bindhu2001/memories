@@ -325,6 +325,62 @@ main { position: relative; z-index: 3; }
 .lb-close { top: 18px; right: 18px; font-size: 18px; }
 
 
+/* our 4 years: milestone timeline */
+.yr-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: -14px auto 22px; }
+.yr-tabs button {
+  padding: 9px 18px; border-radius: 999px; cursor: pointer; font: 500 13px var(--sans); letter-spacing: .04em; color: #ffe1ec;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 220, 232, .3); transition: background .25s, border-color .25s, color .25s;
+}
+.yr-tabs button.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, #ff6fa8, #c0396f); box-shadow: 0 8px 22px rgba(224, 69, 127, .45); }
+.yr-panel {
+  width: 100%; max-width: 620px; margin: 0 auto; padding: 22px 22px 26px; border-radius: 26px; text-align: left;
+  background: linear-gradient(160deg, rgba(60, 14, 44, .55), rgba(27, 8, 22, .45)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 210, 228, .22); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); touch-action: pan-y;
+}
+.yr-panel.slide-l .ms-list, .yr-panel.slide-l .yr-head > div { animation: msInL .45s ease both; }
+.yr-panel.slide-r .ms-list, .yr-panel.slide-r .yr-head > div { animation: msInR .45s ease both; }
+@keyframes msInL { from { opacity: 0; transform: translateX(28px); } }
+@keyframes msInR { from { opacity: 0; transform: translateX(-28px); } }
+.yr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: center; margin-bottom: 18px; }
+.yr-title { font-family: var(--script); font-weight: 400; font-size: 50px; line-height: 1.15; color: #ffe1ec; text-shadow: 0 0 22px rgba(255, 111, 168, .5); }
+.yr-range { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
+.yr-step {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; padding: 0; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 220, 232, .3); transition: background .2s, opacity .2s;
+}
+.yr-step svg { width: 20px; height: 20px; }
+.yr-step:hover { background: rgba(255, 255, 255, .22); }
+.yr-step:disabled { opacity: .2; cursor: default; }
+.ms-list { list-style: none; position: relative; padding-left: 0; }
+.ms-list::before { content: ''; position: absolute; left: 47px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(rgba(255, 111, 168, .7), rgba(243, 201, 160, .25)); }
+.ms { position: relative; display: flex; align-items: center; gap: 18px; padding: 10px 0; }
+.ms-photo {
+  position: relative; flex: none; width: 96px; height: 96px; padding: 4px; border: 0; border-radius: 16px; background: #fffaf6;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .4); cursor: zoom-in; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.ms-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
+.ms-photo.no-photo { cursor: default; background: #3a1431; border: 1.5px dashed rgba(255, 220, 232, .35); box-shadow: none; }
+.ms-photo.no-photo .ico { width: 30px; height: 30px; }
+.ms-body { min-width: 0; }
+.ms-body time { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.ms-body h4 { margin-top: 3px; font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.25; color: #fff; }
+.ms-body p { margin-top: 2px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.4; color: #ffd6e4; }
+.ms-body p:empty { display: none; }
+.ms-empty { padding: 16px 0 6px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 18px; color: rgba(255, 220, 232, .7); }
+@media (max-width: 700px) {
+  .yr-tabs { gap: 6px; margin-top: -18px; }
+  .yr-tabs button { padding: 8px 13px; font-size: 12px; }
+  .yr-panel { padding: 16px 14px 18px; border-radius: 22px; }
+  .yr-title { font-size: 42px; }
+  .yr-range { font-size: 10px; letter-spacing: .14em; }
+  .ms-list::before { left: 37px; }
+  .ms { gap: 14px; }
+  .ms-photo { width: 76px; height: 76px; border-radius: 14px; }
+  .ms-body h4 { font-size: 19px; }
+  .ms-body p { font-size: 15px; }
+}
+
 /* finale */
 .finale { padding-bottom: 80px; }
 .finale .verse { max-width: 620px; }

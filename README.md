@@ -3,11 +3,22 @@
 A romantic landing page plus a shared photo gallery. Photos, dates and notes are stored in a Google Drive folder.
 
 ## Pages
-- `index.html` – the anniversary gift: tap-to-open gift box, hero, live "together for" counter, polaroid wall, a letter in an envelope and an 11:11 wish finale
+- `index.html` – the anniversary gift: tap-to-open gift box, hero, live "together for" counter, "Our 4 years" milestone timeline, polaroid wall, a letter in an envelope and an 11:11 wish finale
 
 
 - `memories.html` – gallery; **Add a Memory** uploads a photo + date + note to Drive
 - `letter.html` – the original animated envelope love letter
+
+## Our 4 years (milestones)
+Each milestone is one line in `milestones` in `js/config.js`:
+
+```js
+{ date: '2023-02-14', title: 'Our first Valentine\'s Day', note: 'A short line', photo: 'valentine.jpg' },
+```
+
+- The date decides which year it shows under (Year 1 = 31 Dec 2022 to 30 Dec 2023, and so on). Order does not matter.
+- Put the photo in `images/milestones/` and write just its file name. Leave `photo: ''` to show a heart instead.
+- Use small JPGs (about 1200px wide) so the page stays fast.
 
 ## Background image
 Save your photo as `images/bg.jpg`. It is used automatically.
