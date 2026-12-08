@@ -325,60 +325,103 @@ main { position: relative; z-index: 3; }
 .lb-close { top: 18px; right: 18px; font-size: 18px; }
 
 
-/* our 4 years: milestone timeline */
-.yr-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: -14px auto 22px; }
-.yr-tabs button {
-  padding: 9px 18px; border-radius: 999px; cursor: pointer; font: 500 13px var(--sans); letter-spacing: .04em; color: #ffe1ec;
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 220, 232, .3); transition: background .25s, border-color .25s, color .25s;
-}
-.yr-tabs button.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, #ff6fa8, #c0396f); box-shadow: 0 8px 22px rgba(224, 69, 127, .45); }
+/* our 4 years: a little book, one page per year */
 .yr-panel {
-  width: 100%; max-width: 620px; margin: 0 auto; padding: 22px 22px 26px; border-radius: 26px; text-align: left;
-  background: linear-gradient(160deg, rgba(60, 14, 44, .55), rgba(27, 8, 22, .45)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 210, 228, .22); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); touch-action: pan-y;
+  width: 100%; max-width: 460px; margin: 0 auto; padding: 22px 22px 18px; border-radius: 26px; text-align: center;
+  background: linear-gradient(160deg, rgba(60, 14, 44, .62), rgba(27, 8, 22, .55)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 210, 228, .22); box-shadow: 0 30px 70px rgba(0, 0, 0, .4); touch-action: pan-y; overflow: hidden;
 }
-.yr-panel.slide-l .ms-list, .yr-panel.slide-l .yr-head > div { animation: msInL .45s ease both; }
-.yr-panel.slide-r .ms-list, .yr-panel.slide-r .yr-head > div { animation: msInR .45s ease both; }
-@keyframes msInL { from { opacity: 0; transform: translateX(28px); } }
-@keyframes msInR { from { opacity: 0; transform: translateX(-28px); } }
-.yr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: center; margin-bottom: 18px; }
+/* every page sits in the same cell, so the page numbers never jump up and down */
+.yr-pages { display: grid; grid-template-columns: minmax(0, 1fr); perspective: 1400px; }
+.yr-page { grid-area: 1 / 1; visibility: hidden; transform-origin: left center; }
+.yr-page.on { visibility: visible; }
+.yr-page.from-right { animation: pageFromRight .55s cubic-bezier(.2, .7, .3, 1) both; }
+.yr-page.from-left { animation: pageFromLeft .55s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pageFromRight { from { opacity: 0; transform: translateX(40px) rotateY(-22deg); } }
+@keyframes pageFromLeft { from { opacity: 0; transform: translateX(-40px) rotateY(22deg); } }
 .yr-title { font-family: var(--script); font-weight: 400; font-size: 50px; line-height: 1.15; color: #ffe1ec; text-shadow: 0 0 22px rgba(255, 111, 168, .5); }
 .yr-range { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
+.yr-shot {
+  display: block; width: min(100%, max(250px, 48vh)); margin: 16px auto 0; padding: 9px; border: 0; border-radius: 18px; background: #fffaf6; cursor: zoom-in;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.yr-shot img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 11px; }
+.yr-note { margin: 16px auto 0; max-width: 360px; text-wrap: balance; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.45; color: #ffd6e4; }
+
+/* milestones under the photo */
+.ms-list { list-style: none; margin-top: 16px; padding: 6px 0 0; text-align: left; border-top: 1px solid rgba(255, 210, 228, .18); }
+.ms { display: flex; align-items: center; gap: 14px; padding: 10px 0 0; }
+.ms-dot { flex: none; width: 46px; display: flex; justify-content: center; }
+.ms-dot .ico { width: 18px; height: 18px; }
+.ms-photo { flex: none; width: 46px; height: 46px; padding: 3px; border: 0; border-radius: 10px; background: #fffaf6; cursor: zoom-in; }
+.ms-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+.ms-body { min-width: 0; }
+.ms-body time { display: block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.ms-body h4 { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.25; color: #fff; }
+.ms-body p { font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.35; color: #ffd6e4; }
+.ms-body p:empty { display: none; }
+
+/* the pages still to come */
+.yr-future { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.yr-book { position: relative; width: 170px; height: 220px; margin-bottom: 26px; }
+.yr-book i, .yr-book span { position: absolute; inset: 0; border-radius: 6px 14px 14px 6px; box-shadow: 0 16px 34px rgba(0, 0, 0, .4); }
+.yr-book i { background: #f1d9df; transform: rotate(-9deg) translateX(-10px); }
+.yr-book i + i { background: #f8e8ea; transform: rotate(7deg) translateX(10px); }
+.yr-book span { display: flex; align-items: center; justify-content: center; background: #fffaf6; }
+.yr-book span::before { content: ''; position: absolute; inset: 12px; border: 1.5px dashed rgba(192, 108, 132, .5); border-radius: 8px; }
+.yr-book .ico { width: 52px; height: 52px; }
+.yr-future.on .yr-book .ico { animation: yrBeat 1.5s ease-in-out infinite; }
+.yr-future.on .yr-book i { animation: yrFanL 4s ease-in-out infinite alternate; }
+.yr-future.on .yr-book i + i { animation-name: yrFanR; }
+@keyframes yrBeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 45% { transform: scale(1.14); } }
+@keyframes yrFanL { to { transform: rotate(-14deg) translateX(-20px); } }
+@keyframes yrFanR { to { transform: rotate(12deg) translateX(20px); } }
+.yr-big { font-family: var(--serif); font-weight: 600; font-size: 84px; line-height: 1; color: var(--blush); text-shadow: 0 0 34px rgba(255, 111, 168, .8); font-variant-numeric: lining-nums tabular-nums; }
+.yr-big b { font-weight: 600; }
+.yr-future .yr-title { font-size: 40px; margin-top: 4px; }
+.yr-again {
+  margin-top: 22px; padding: 10px 22px; border-radius: 999px; cursor: pointer; font: 500 13px var(--sans); color: #ffe1ec;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 220, 232, .35);
+}
+
+/* page numbers */
+.yr-pager { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 20px; }
+.yr-nums { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.yr-nums button {
+  min-width: 36px; height: 36px; padding: 0; border-radius: 999px; cursor: pointer; font: 500 14px var(--sans); color: #ffe1ec;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 220, 232, .3); transition: background .25s, border-color .25s;
+}
+.yr-nums button.yr-more { padding: 0 11px; color: var(--gold); }
+.yr-nums button.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, #ff6fa8, #c0396f); box-shadow: 0 8px 22px rgba(224, 69, 127, .45); }
+.yr-gap { color: rgba(255, 220, 232, .6); letter-spacing: .05em; }
 .yr-step {
-  flex: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; padding: 0; color: #fff;
+  flex: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; padding: 0; color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
   background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 220, 232, .3); transition: background .2s, opacity .2s;
 }
 .yr-step svg { width: 20px; height: 20px; }
 .yr-step:hover { background: rgba(255, 255, 255, .22); }
 .yr-step:disabled { opacity: .2; cursor: default; }
-.ms-list { list-style: none; position: relative; padding-left: 0; }
-.ms-list::before { content: ''; position: absolute; left: 47px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(rgba(255, 111, 168, .7), rgba(243, 201, 160, .25)); }
-.ms { position: relative; display: flex; align-items: center; gap: 18px; padding: 10px 0; }
-.ms-photo {
-  position: relative; flex: none; width: 96px; height: 96px; padding: 4px; border: 0; border-radius: 16px; background: #fffaf6;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .4); cursor: zoom-in; display: flex; align-items: center; justify-content: center; overflow: hidden;
-}
-.ms-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
-.ms-photo.no-photo { cursor: default; background: #3a1431; border: 1.5px dashed rgba(255, 220, 232, .35); box-shadow: none; }
-.ms-photo.no-photo .ico { width: 30px; height: 30px; }
-.ms-body { min-width: 0; }
-.ms-body time { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.ms-body h4 { margin-top: 3px; font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.25; color: #fff; }
-.ms-body p { margin-top: 2px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.4; color: #ffd6e4; }
-.ms-body p:empty { display: none; }
-.ms-empty { padding: 16px 0 6px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 18px; color: rgba(255, 220, 232, .7); }
+.yr-count { margin-top: 12px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 220, 232, .6); }
 @media (max-width: 700px) {
-  .yr-tabs { gap: 6px; margin-top: -18px; }
-  .yr-tabs button { padding: 8px 13px; font-size: 12px; }
-  .yr-panel { padding: 16px 14px 18px; border-radius: 22px; }
+  .yr-panel { padding: 16px 14px 16px; border-radius: 22px; }
   .yr-title { font-size: 42px; }
   .yr-range { font-size: 10px; letter-spacing: .14em; }
-  .ms-list::before { left: 37px; }
-  .ms { gap: 14px; }
-  .ms-photo { width: 76px; height: 76px; border-radius: 14px; }
-  .ms-body h4 { font-size: 19px; }
-  .ms-body p { font-size: 15px; }
+  .yr-note { font-size: 17px; }
+}
+@media (max-width: 420px) {
+  .yr-panel { padding-left: 10px; padding-right: 10px; }
+  .yr-pager, .yr-nums { gap: 4px; }
+  .yr-step { width: 34px; height: 34px; }
+  .yr-nums button { min-width: 32px; height: 32px; font-size: 13px; }
+  .yr-nums button.yr-more { padding: 0 8px; }
+}
+@media (max-width: 340px) {
+  .yr-gap { display: none; }
+  .yr-pager, .yr-nums { gap: 3px; }
+  .yr-step { width: 30px; height: 30px; }
+  .yr-nums button { min-width: 29px; height: 29px; font-size: 12px; }
+  .yr-nums button.yr-more { padding: 0 7px; }
 }
 
 /* finale */

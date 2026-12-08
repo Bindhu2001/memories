@@ -156,75 +156,149 @@
     sx = null;
   });
 
-  // ---------- Our 4 years (milestone timeline) ----------
+  // ---------- Our 4 years: one page per year, then the pages still to come ----------
   (function () {
+    const years = C.years || [];
     const list = C.milestones || [];
-    if (!$('story') || !list.length) { if ($('story')) $('story').hidden = true; return; }
+    if (!$('story') || (!years.length && !list.length)) { if ($('story')) $('story').hidden = true; return; }
     const since = new Date(C.since + 'T00:00:00');
     const day = (s) => new Date(s + 'T00:00:00');
     const addY = (d, y) => { const x = new Date(d); x.setFullYear(x.getFullYear() + y); return x; };
     const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     const yearOf = (d) => { let y = 0; while (addY(since, y + 1) <= d) y++; return y; }; // 0 = Year 1
     const ms = list.filter((m) => m.date).map((m) => ({ ...m, d: day(m.date) })).sort((a, b) => a.d - b.d);
-    const count = Math.max(yearOf(new Date()) + 1, ...ms.map((m) => yearOf(m.d) + 1));
+    const count = Math.max(years.length, ...ms.map((m) => yearOf(m.d) + 1));
     const groups = Array.from({ length: count }, () => []);
     ms.forEach((m) => groups[yearOf(m.d)].push(m));
     const src = (p) => (p.includes('/') ? p : 'images/milestones/' + p);
+    const shots = years.filter((y) => y.photo).map((y) => ({ src: y.photo, caption: y.note || '' }));
+    const heart = '<svg class="ico"><use href="#pheart"/></svg>';
+    const el = (tag, cls, text) => {
+      const x = document.createElement(tag);
+      if (cls) x.className = cls;
+      if (text) x.textContent = text;
+      return x;
+    };
+    // A photo that opens full size in the lightbox
+    function photoButton(cls, path, label, album) {
+      const b = el('button', cls);
+      b.setAttribute('aria-label', label);
+      const img = el('img');
+      img.loading = 'lazy';
+      img.alt = '';
+      img.src = path;
+      b.appendChild(img);
+      b.addEventListener('click', () => openLb(album.findIndex((s) => s.src === path), album));
+      return b;
+    }
 
-    const tabs = groups.map((g, i) => {
-      const t = document.createElement('button');
-      t.setAttribute('role', 'tab');
-      t.textContent = 'Year ' + (i + 1);
-      t.addEventListener('click', () => show(i));
-      $('yrTabs').appendChild(t);
-      return t;
+    function yearPage(i) {
+      const y = years[i] || {};
+      const page = el('article', 'yr-page');
+      const end = new Date(addY(since, i + 1) - 864e5);
+      page.append(
+        el('h3', 'yr-title', 'Year ' + (i + 1)),
+        el('p', 'yr-range', fmt(addY(since, i)) + ' – ' + (end > new Date() ? 'today' : fmt(end)))
+      );
+      if (y.photo) {
+        const shot = photoButton('yr-shot', y.photo, 'Open the Year ' + (i + 1) + ' photo', shots);
+        shot.firstChild.style.objectPosition = y.focus || '50% 50%';
+        page.appendChild(shot);
+      }
+      if (y.note) page.appendChild(el('p', 'yr-note', y.note));
+      if (groups[i].length) {
+        const ol = el('ol', 'ms-list');
+        const own = groups[i].filter((m) => m.photo).map((m) => ({ src: src(m.photo), caption: m.title + ' · ' + fmt(m.d) }));
+        groups[i].forEach((m) => {
+          const li = el('li', 'ms');
+          let mark;
+          if (m.photo) mark = photoButton('ms-photo', src(m.photo), 'Open photo: ' + m.title, own);
+          else { mark = el('span', 'ms-dot'); mark.innerHTML = heart; }
+          const body = el('div', 'ms-body');
+          body.append(el('time', '', fmt(m.d)), el('h4', '', m.title || ''), el('p', '', m.note || ''));
+          li.append(mark, body);
+          ol.appendChild(li);
+        });
+        page.appendChild(ol);
+      }
+      return page;
+    }
+
+    // The last page: everything still to be written
+    function futurePage() {
+      const page = el('article', 'yr-page yr-future');
+      page.innerHTML =
+        '<div class="yr-book" aria-hidden="true"><i></i><i></i><span>' + heart + '</span></div>' +
+        '<p class="yr-big"><b id="yrBig">100</b>+</p>' +
+        '<h3 class="yr-title">pages still waiting for us</h3>' +
+        '<p class="yr-note">Year 5, year 10, year 50 and every one after. I want to fill them all with you.</p>' +
+        '<button class="yr-again" type="button">Read from Year 1</button>';
+      page.querySelector('.yr-again').addEventListener('click', () => show(0));
+      return page;
+    }
+
+    const pages = groups.map((g, i) => yearPage(i)).concat(futurePage());
+    const last = pages.length - 1;
+    $('yrPages').append(...pages);
+
+    const nums = pages.map((page, i) => {
+      if (i === last) $('yrNums').appendChild(el('span', 'yr-gap', '…'));
+      const b = el('button', i === last ? 'yr-more' : '', i === last ? '100+' : String(i + 1));
+      b.type = 'button';
+      b.setAttribute('aria-label', i === last ? 'The pages still to come' : 'Year ' + (i + 1));
+      b.addEventListener('click', () => show(i));
+      $('yrNums').appendChild(b);
+      return b;
     });
+
+    // Rolls the big number up from the next page to 100
+    let roll = 0;
+    function countUp() {
+      clearInterval(roll);
+      const out = $('yrBig'), from = count + 1, steps = 40;
+      if (reduce) { out.textContent = 100; return; }
+      let n = 0;
+      out.textContent = from;
+      roll = setInterval(() => {
+        n++;
+        out.textContent = Math.round(from + (100 - from) * (1 - Math.pow(1 - n / steps, 3)));
+        if (n >= steps) clearInterval(roll);
+      }, 40);
+    }
 
     let cur = -1;
     function show(i) {
-      i = Math.max(0, Math.min(count - 1, i));
+      i = Math.max(0, Math.min(last, i));
       if (i === cur) return;
-      const dir = i > cur ? 1 : -1;
+      const first = cur === -1;
+      const dir = i > cur ? 'from-right' : 'from-left';
       cur = i;
-      tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
-      $('yrPrev').disabled = i === 0;
-      $('yrNext').disabled = i === count - 1;
-      $('yrTitle').textContent = 'Year ' + (i + 1);
-      const end = new Date(addY(since, i + 1) - 864e5);
-      $('yrRange').textContent = fmt(addY(since, i)) + ' – ' + (end > new Date() ? 'today' : fmt(end));
-      const ol = $('msList');
-      ol.replaceChildren();
-      const shots = groups[i].filter((m) => m.photo).map((m) => ({ src: src(m.photo), caption: m.title + ' · ' + fmt(m.d) }));
-      groups[i].forEach((m) => {
-        const li = document.createElement('li');
-        li.className = 'ms';
-        const ph = document.createElement(m.photo ? 'button' : 'span');
-        ph.className = 'ms-photo' + (m.photo ? '' : ' no-photo');
-        if (m.photo) {
-          ph.setAttribute('aria-label', 'Open photo: ' + m.title);
-          ph.innerHTML = '<img loading="lazy" alt="">';
-          ph.querySelector('img').src = src(m.photo);
-          const k = shots.findIndex((s) => s.src === src(m.photo));
-          ph.addEventListener('click', () => openLb(k, shots));
-        } else ph.innerHTML = '<svg class="ico"><use href="#pheart"/></svg>';
-        const body = document.createElement('div');
-        body.className = 'ms-body';
-        body.innerHTML = '<time></time><h4></h4><p></p>';
-        body.querySelector('time').textContent = fmt(m.d);
-        body.querySelector('h4').textContent = m.title || '';
-        body.querySelector('p').textContent = m.note || '';
-        li.append(ph, body);
-        ol.appendChild(li);
+      pages.forEach((p, k) => {
+        p.classList.remove('on', 'from-right', 'from-left');
+        p.setAttribute('aria-hidden', k !== i);
       });
-      if (!groups[i].length) ol.innerHTML = '<li class="ms-empty">No milestones here yet.</li>';
-      const p = $('yrPanel');
-      p.classList.remove('slide-l', 'slide-r');
-      void p.offsetWidth;
-      p.classList.add(dir > 0 ? 'slide-l' : 'slide-r');
+      void pages[i].offsetWidth; // restart the page-turn animation
+      pages[i].classList.add('on');
+      if (!first) pages[i].classList.add(dir);
+      nums.forEach((b, k) => {
+        b.classList.toggle('on', k === i);
+        if (k === i) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+      $('yrPrev').disabled = i === 0;
+      $('yrNext').disabled = i === last;
+      $('yrCount').textContent = i === last ? 'To be continued, forever' : 'Page ' + (i + 1) + ' of 100+';
+      if (i === last) {
+        countUp();
+        setTimeout(() => { if (cur === last) burst(...centerOf(pages[last].querySelector('.yr-book')), 28, 170); }, 350);
+      }
     }
     $('yrPrev').addEventListener('click', () => show(cur - 1));
     $('yrNext').addEventListener('click', () => show(cur + 1));
-    // swipe left/right on the panel to change year
+    $('yrPanel').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    // swipe left/right on the panel to turn the page
     let sx = null, sy = 0;
     $('yrPanel').addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     $('yrPanel').addEventListener('touchend', (e) => {

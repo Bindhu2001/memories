@@ -12,8 +12,17 @@ window.MEMORY_CONFIG = {
   // Optional: put an mp3 in /audio and set e.g. 'audio/our-song.mp3' to get a music toggle.
   music: '',
 
-  // "Our 4 years" timeline. Add one line per milestone, in any order: the date decides
-  // which year it shows under (Year 1 = 31 Dec 2022 to 30 Dec 2023, and so on).
+  // "Our 4 years" pages: one line per year, in order. Add a line when a new year has its photo.
+  // note: the small line under the photo.  focus: which part stays in view when cropped (left% top%).
+  years: [
+    { photo: 'images/years/year-1.jpg', note: 'Your smile next to mine is my favourite view.', focus: '50% 16%' },
+    { photo: 'images/years/year-2.jpg', note: 'One look at each other says it all.', focus: '50% 55%' },
+    { photo: 'images/years/year-3.jpg', note: 'A little space between us, and our eyes still found each other.', focus: '50% 100%' },
+    { photo: 'images/years/year-4.jpg', note: 'My favourite place is right here, close to you.', focus: '50% 50%' },
+  ],
+
+  // Milestones shown under each year's photo. Add one line per milestone, in any order: the date
+  // decides which year it shows under (Year 1 = 31 Dec 2022 to 30 Dec 2023, and so on).
   // photo: put the image in images/milestones/ and write its file name here. Leave '' for no photo.
   milestones: [
     { date: '2022-12-31', title: 'The day it all began', note: 'The night everything changed for us.', photo: '' },

@@ -7,7 +7,7 @@
   <title>Our 4 Year Love Anniversary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205a">
+  <link rel="stylesheet" href="css/style.css?v=20261208a">
 </head>
 <body class="landing is-locked">
   <!-- Layered pink heart, reused everywhere on this page -->
@@ -92,18 +92,18 @@
       <p class="counter-sub reveal" id="counterSub"></p>
     </section>
 
-    <!-- ===== Our 4 years (milestone timeline) — hidden for now; delete "hidden" to show it ===== -->
-    <section class="block" id="story" hidden>
+    <!-- ===== Our 4 years (one page per year, then the pages still to come) ===== -->
+    <section class="block" id="story">
       <p class="kicker reveal">One year at a time</p>
       <h2 class="script reveal">Our 4 years</h2>
-      <div class="yr-tabs reveal" id="yrTabs" role="tablist"></div>
       <div class="yr-panel reveal" id="yrPanel">
-        <div class="yr-head">
-          <button class="yr-step" id="yrPrev" aria-label="Previous year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <div><h3 class="yr-title" id="yrTitle"></h3><p class="yr-range" id="yrRange"></p></div>
-          <button class="yr-step" id="yrNext" aria-label="Next year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-        <ol class="ms-list" id="msList"></ol>
+        <div class="yr-pages" id="yrPages"></div>
+        <nav class="yr-pager" aria-label="Our years">
+          <button class="yr-step" id="yrPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="yr-nums" id="yrNums"></div>
+          <button class="yr-step" id="yrNext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </nav>
+        <p class="yr-count" id="yrCount" aria-live="polite"></p>
       </div>
     </section>
 
@@ -134,8 +134,8 @@
     <button class="lb-nav next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 
-  <script src="js/config.js?v=20261205a"></script>
-  <script src="js/hearts.js?v=20261205a"></script>
-  <script src="js/landing.js?v=20261205a"></script>
+  <script src="js/config.js?v=20261208a"></script>
+  <script src="js/hearts.js?v=20261208a"></script>
+  <script src="js/landing.js?v=20261208a"></script>
 </body>
 </html>
