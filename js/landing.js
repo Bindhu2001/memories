@@ -173,7 +173,9 @@
     const src = (p) => (p.includes('/') ? p : 'images/milestones/' + p);
     const shots = years.filter((y) => y.photo).map((y) => ({ src: y.photo, caption: y.note || '' }));
     const heart = '<svg class="ico"><use href="#pheart"/></svg>';
-    const el = (tag, cls, text) => {
+    // 1st, 2nd, 3rd, 4th ... 11th, 12th, 13th ... 21st
+    const nth = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+    const el =(tag, cls, text) => {
       const x = document.createElement(tag);
       if (cls) x.className = cls;
       if (text) x.textContent = text;
@@ -197,11 +199,11 @@
       const page = el('article', 'yr-page');
       const end = new Date(addY(since, i + 1) - 864e5);
       page.append(
-        el('h3', 'yr-title', 'Year ' + (i + 1)),
+        el('h3', 'yr-title', nth(i + 1) + ' Year'),
         el('p', 'yr-range', fmt(addY(since, i)) + ' – ' + (end > new Date() ? 'today' : fmt(end)))
       );
       if (y.photo) {
-        const shot = photoButton('yr-shot', y.photo, 'Open the Year ' + (i + 1) + ' photo', shots);
+        const shot = photoButton('yr-shot', y.photo, 'Open the ' + nth(i + 1) + ' year photo', shots);
         shot.firstChild.style.objectPosition = y.focus || '50% 50%';
         page.appendChild(shot);
       }
@@ -231,8 +233,8 @@
         '<div class="yr-book" aria-hidden="true"><i></i><i></i><span>' + heart + '</span></div>' +
         '<p class="yr-big"><b id="yrBig">100</b>+</p>' +
         '<h3 class="yr-title">pages still waiting for us</h3>' +
-        '<p class="yr-note">Year 5, year 10, year 50 and every one after. I want to fill them all with you.</p>' +
-        '<button class="yr-again" type="button">Read from Year 1</button>';
+        '<p class="yr-note">The 5th year, the 10th, the 50th and every one after. I want to fill them all with you.</p>' +
+        '<button class="yr-again" type="button">Read from the 1st Year</button>';
       page.querySelector('.yr-again').addEventListener('click', () => show(0));
       return page;
     }
@@ -245,7 +247,7 @@
       if (i === last) $('yrNums').appendChild(el('span', 'yr-gap', '…'));
       const b = el('button', i === last ? 'yr-more' : '', i === last ? '100+' : String(i + 1));
       b.type = 'button';
-      b.setAttribute('aria-label', i === last ? 'The pages still to come' : 'Year ' + (i + 1));
+      b.setAttribute('aria-label', i === last ? 'The pages still to come' : nth(i + 1) + ' year');
       b.addEventListener('click', () => show(i));
       $('yrNums').appendChild(b);
       return b;
