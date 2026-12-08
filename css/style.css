@@ -283,7 +283,7 @@ main { position: relative; z-index: 3; }
 
 /* polaroid wall */
 .polaroids {
-  max-width: 940px; margin: 0 auto; display: grid; gap: 34px 26px;
+  width: 100%; max-width: 940px; margin: 0 auto; display: grid; gap: 34px 26px;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
 }
 .polaroid {
@@ -378,7 +378,7 @@ main { position: relative; z-index: 3; }
 @keyframes yrFanR { to { transform: rotate(12deg) translateX(20px); } }
 .yr-big { font-family: var(--serif); font-weight: 600; font-size: 84px; line-height: 1; color: var(--blush); text-shadow: 0 0 34px rgba(255, 111, 168, .8); font-variant-numeric: lining-nums tabular-nums; }
 .yr-big b { font-weight: 600; }
-.yr-future .yr-title { font-size: 40px; margin-top: 4px; }
+.yr-future .yr-title { font-size: 40px; margin-top: 4px; text-wrap: balance; }
 .yr-again {
   margin-top: 22px; padding: 10px 22px; border-radius: 999px; cursor: pointer; font: 500 13px var(--sans); color: #ffe1ec;
   background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 220, 232, .35);
@@ -419,8 +419,8 @@ main { position: relative; z-index: 3; }
 @media (max-width: 340px) {
   .yr-gap { display: none; }
   .yr-pager, .yr-nums { gap: 3px; }
-  .yr-step { width: 30px; height: 30px; }
-  .yr-nums button { min-width: 29px; height: 29px; font-size: 12px; }
+  .yr-step { width: 32px; height: 32px; }
+  .yr-nums button { min-width: 32px; height: 32px; font-size: 12px; }
   .yr-nums button.yr-more { padding: 0 7px; }
 }
 
@@ -461,6 +461,41 @@ main { position: relative; z-index: 3; }
   .hero h1 { font-size: 46px; }
   .verse { font-size: 18px; }
   .verse .wish { font-size: 1.35em; }
+}
+
+/* short phone screens: keep the whole first screen visible */
+@media (max-width: 700px) and (max-height: 760px) {
+  .hero { padding: 14px; }
+  .hero-inner { padding: 24px 16px; }
+  .eyebrow { margin-bottom: 8px; font-size: 11px; }
+  .hero h1 { font-size: 44px; }
+  .divider { margin-top: 8px; }
+  .verse { font-size: 17px; line-height: 1.5; margin: 14px auto 18px; }
+  .verse .wish { margin-top: 8px; }
+  .hero-actions { gap: 8px; }
+  .hero .btn { min-height: 44px; padding: 10px 18px; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .hero { padding: 10px; }
+  .hero-inner { padding: 18px 14px; }
+  .hero h1 { font-size: 38px; }
+  .verse { font-size: 15.5px; line-height: 1.45; margin: 10px auto 14px; }
+  .verse .wish { margin-top: 6px; }
+  .hero .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+}
+/* phone turned sideways */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: 8px 16px; }
+  .hero-inner { padding: 14px 28px; }
+  .eyebrow { margin-bottom: 4px; font-size: 10px; }
+  .hero h1 { font-size: 36px; }
+  .hero h1 br { display: none; }
+  .divider { margin-top: 4px; }
+  .verse { font-size: 15px; line-height: 1.4; margin: 8px auto 12px; }
+  .verse .wish { margin-top: 4px; font-size: 1.35em; }
+  .hero-actions { flex-direction: row; align-items: center; justify-content: center; max-width: none; gap: 10px; }
+  .hero .btn { min-height: 40px; padding: 8px 20px; font-size: 14px; }
+  .yr-shot { width: 220px; }
 }
 
 /* =====================================================
@@ -637,7 +672,7 @@ main { position: relative; z-index: 3; }
   .media-grid { padding: 0 16px; gap: 6px; grid-template-columns: repeat(3, 1fr); }
   .media-item { border-radius: 10px; }
   .modal { padding: 0; align-items: flex-end; }
-  .modal-box { width: 100%; border-radius: 24px 24px 0 0; padding: 24px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 94vh; }
+  .modal-box { width: 100%; border-radius: 24px 24px 0 0; padding: 24px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 94vh; max-height: 94dvh; }
   .modal-box input, .modal-box textarea { font-size: 16px; }
   .modal-actions .btn { flex: 1; }
   .viewer { align-items: center; padding: 70px 12px calc(96px + env(safe-area-inset-bottom)); }
