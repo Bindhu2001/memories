@@ -240,15 +240,17 @@ main { position: relative; z-index: 3; }
   color: #ffd6e4; text-shadow: 0 0 18px rgba(255, 120, 170, .75), 0 2px 12px rgba(0, 0, 0, .5);
 }
 .verse .wish .ico { width: .8em; height: .8em; vertical-align: -0.05em; }
+/* the closing line of the first page */
+.verse .love { font-size: 1.85em; margin-top: 4px; color: #fff; text-shadow: 0 0 22px rgba(255, 90, 150, .9), 0 2px 12px rgba(0, 0, 0, .5); }
+.hero-inner > .verse:last-child { margin-bottom: 0; }
 
 .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* hero entrance runs once the gift is opened */
-.hero .eyebrow, .hero h1, .hero .divider, .hero .hero-actions { opacity: 0; }
+.hero .eyebrow, .hero h1, .hero .divider { opacity: 0; }
 .is-open .hero .eyebrow { animation: fadeUp 1s ease .1s both; }
 .is-open .hero h1 { animation: fadeUp 1.2s ease .3s both; }
 .is-open .hero .divider { animation: fadeUp 1.2s ease .6s both; }
-.is-open .hero .hero-actions { animation: fadeUp 1.2s ease 4.4s both; }
 
 /* ---------- Content sections ---------- */
 .block {
@@ -379,10 +381,6 @@ main { position: relative; z-index: 3; }
 .yr-big { font-family: var(--serif); font-weight: 600; font-size: 84px; line-height: 1; color: var(--blush); text-shadow: 0 0 34px rgba(255, 111, 168, .8); font-variant-numeric: lining-nums tabular-nums; }
 .yr-big b { font-weight: 600; }
 .yr-future .yr-title { font-size: 40px; margin-top: 4px; text-wrap: balance; }
-.yr-again {
-  margin-top: 22px; padding: 10px 22px; border-radius: 999px; cursor: pointer; font: 500 13px var(--sans); color: #ffe1ec;
-  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 220, 232, .35);
-}
 
 /* page numbers */
 .yr-pager { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 20px; }
@@ -463,6 +461,16 @@ main { position: relative; z-index: 3; }
   .verse .wish { font-size: 1.35em; }
 }
 
+/* laptop screens that are not very tall */
+@media (min-width: 701px) and (max-height: 780px) {
+  .hero { padding: 16px 24px; }
+  .hero-inner { padding: 30px 40px; }
+  .eyebrow { margin-bottom: 8px; }
+  .hero h1 { font-size: clamp(46px, min(10.5vw, 10.5vh), 118px); }
+  .divider { margin-top: 8px; }
+  .verse { font-size: 21px; line-height: 1.55; margin-top: 14px; }
+  .verse .wish { margin-top: 8px; }
+}
 /* short phone screens: keep the whole first screen visible */
 @media (max-width: 700px) and (max-height: 760px) {
   .hero { padding: 14px; }
@@ -472,8 +480,6 @@ main { position: relative; z-index: 3; }
   .divider { margin-top: 8px; }
   .verse { font-size: 17px; line-height: 1.5; margin: 14px auto 18px; }
   .verse .wish { margin-top: 8px; }
-  .hero-actions { gap: 8px; }
-  .hero .btn { min-height: 44px; padding: 10px 18px; }
 }
 @media (max-width: 700px) and (max-height: 620px) {
   .hero { padding: 10px; }
@@ -481,7 +487,6 @@ main { position: relative; z-index: 3; }
   .hero h1 { font-size: 38px; }
   .verse { font-size: 15.5px; line-height: 1.45; margin: 10px auto 14px; }
   .verse .wish { margin-top: 6px; }
-  .hero .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
 }
 /* phone turned sideways */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -494,7 +499,6 @@ main { position: relative; z-index: 3; }
   .verse { font-size: 15px; line-height: 1.4; margin: 8px auto 12px; }
   .verse .wish { margin-top: 4px; font-size: 1.35em; }
   .hero-actions { flex-direction: row; align-items: center; justify-content: center; max-width: none; gap: 10px; }
-  .hero .btn { min-height: 40px; padding: 8px 20px; font-size: 14px; }
   .yr-shot { width: 220px; }
 }
 

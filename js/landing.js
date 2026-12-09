@@ -233,9 +233,7 @@
         '<div class="yr-book" aria-hidden="true"><i></i><i></i><span>' + heart + '</span></div>' +
         '<p class="yr-big"><b id="yrBig">100</b>+</p>' +
         '<h3 class="yr-title">pages still waiting for us</h3>' +
-        '<p class="yr-note">The 5th year, the 10th, the 50th and every one after. I want to fill them all with you.</p>' +
-        '<button class="yr-again" type="button">Read from the 1st Year</button>';
-      page.querySelector('.yr-again').addEventListener('click', () => show(0));
+        '<p class="yr-note">The 5th year, the 10th, the 50th and every one after. I want to fill them all with you.</p>';
       return page;
     }
 
